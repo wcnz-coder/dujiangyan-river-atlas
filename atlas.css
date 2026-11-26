@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Dujiangyan · Stage-Ready Classroom Digital Poster
-   Song Blue-Green Landscape (青绿山水) × Museum Exhibition Framing
-   Pure poster · Zero app clutter · 100% offline self-hosted fonts
+   Dujiangyan · Pure Minimalist Digital Poster
+   ONE authentic photograph · ONE Chinese quotation · Minimal English accents
+   Designed for full-screen 16:9 classroom projection — zero webpage chrome
    ========================================================================== */
 
 @font-face {
   font-family: "RiverBrush";
-  src: url("assets/inscription.woff2?v=4") format("woff2");
+  src: url("assets/inscription.woff2?v=5") format("woff2");
   font-display: swap;
 }
 
@@ -61,25 +61,18 @@
 }
 
 :root {
-  --mount: #e4dccb;
-  --paper: #f6f0e2;
-  --paper-warm: #efe7d5;
+  --paper: #f6f0e1;
   --ink: #14211b;
-  --ink-mid: #2b3a32;
-  --soft: #4e5c53;
+  --ink-mid: #27372f;
+  --soft: #4c5a51;
   --jade-deep: #1a4c44;
-  --jade: #2b6a5f;
-  --jade-mist: #dae7e0;
   --seal: #a63a28;
   --seal-deep: #7f281a;
   --gold: #9a7c47;
-  --line: #c7beaa;
-  --line-strong: #a09782;
 
   --brush: "RiverBrush", "KaiTi", "STKaiti", serif;
   --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --ui: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: light;
 }
@@ -94,20 +87,32 @@ html,
 body {
   margin: 0;
   padding: 0;
-  min-height: 100%;
-}
-
-body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
   color: var(--ink);
-  background: radial-gradient(ellipse 110% 80% at 50% 0%, #ede6d6 0%, var(--mount) 100%);
-  font: 400 15px/1.5 var(--ui);
+  font: 400 16px/1.5 var(--ui);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-::selection {
-  background: #c8ded3;
-  color: #102019;
+h1,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(26, 76, 68, 0.35);
+}
+
+a:hover {
+  color: var(--seal);
+  border-bottom-color: var(--seal);
 }
 
 button {
@@ -119,213 +124,126 @@ button {
 }
 
 button:focus-visible,
-a:focus-visible,
-.pin:focus-visible,
-.scroll-plate:focus-visible,
-.soundline:focus-visible {
+a:focus-visible {
   outline: 2px solid var(--seal);
   outline-offset: 3px;
 }
 
-a {
-  color: inherit;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-  text-decoration-color: rgba(43, 106, 95, 0.45);
-  transition: color 0.18s ease, text-decoration-color 0.18s ease;
-}
-
-a:hover {
-  color: var(--seal);
-  text-decoration-color: var(--seal);
-}
-
-p,
-h1,
-h2,
-figure,
-blockquote {
-  margin: 0;
-}
-
 /* ==========================================================================
-   MUSEUM POSTER SHELL & DOUBLE-RULE FRAME
+   PURE FULL-BLEED EXHIBITION POSTER CANVAS
    ========================================================================== */
 
-.poster-shell {
-  min-height: 100dvh;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  padding: clamp(8px, 1.2vh, 16px) clamp(10px, 1.5vw, 22px);
-}
-
-.poster-frame {
+.poster {
   position: relative;
-  width: min(100%, 1860px);
-  min-height: calc(100dvh - clamp(16px, 2.4vh, 32px));
-  background:
-    linear-gradient(180deg, rgba(255, 252, 244, 0.56) 0%, rgba(246, 240, 226, 0.22) 100%),
-    var(--paper) url("assets/fiber.svg");
-  border: 1px solid #b5ab94;
-  box-shadow:
-    0 20px 50px -24px rgba(20, 33, 27, 0.28),
-    0 4px 16px -6px rgba(20, 33, 27, 0.12);
-  padding: 0 clamp(18px, 2.3vw, 40px);
-  display: grid;
-  grid-template-rows: auto minmax(310px, 1fr) auto auto auto;
-}
-
-.poster-frame::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(154, 124, 71, 0.3);
-  pointer-events: none;
-  z-index: 10;
-}
-
-/* ==========================================================================
-   SLIM EXHIBITION MASTHEAD
-   ========================================================================== */
-
-.masthead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: clamp(9px, 1.1vh, 14px) 0 clamp(7px, 0.9vh, 11px);
-  border-bottom: 1px solid var(--line-strong);
-}
-
-.mast-id {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  min-width: 0;
-}
-
-.mast-id img {
-  width: clamp(24px, 1.9vw, 31px);
-  height: auto;
-  flex-shrink: 0;
-}
-
-.mast-project {
-  font: 700 clamp(11px, 0.8vw, 13px)/1.2 var(--ui);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--jade-deep);
-  white-space: nowrap;
-}
-
-.mast-sep {
-  width: 1px;
-  height: 12px;
-  background: var(--line-strong);
-}
-
-.mast-category {
-  font: italic 600 clamp(14px, 1.1vw, 19px)/1.1 var(--display);
-  color: var(--soft);
-  white-space: nowrap;
-}
-
-.mast-right {
-  display: flex;
-  align-items: center;
-  gap: clamp(10px, 1.2vw, 18px);
-  flex-shrink: 0;
-}
-
-.mast-loc {
-  font: italic 600 clamp(14px, 1.08vw, 18px)/1 var(--display);
-  color: var(--ink-mid);
-}
-
-.btn-fs {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  font: 600 12px/1 var(--ui);
-  color: var(--ink-mid);
-  border: 1px solid var(--line-strong);
-  border-radius: 2px;
-  background: rgba(255, 252, 245, 0.72);
-  transition: all 0.18s ease;
-}
-
-.btn-fs:hover {
-  background: var(--jade-deep);
-  border-color: var(--jade-deep);
-  color: #faf4e6;
-}
-
-/* ==========================================================================
-   ZONE 1: DUAL-PLATE VISUAL CENTERPIECE (ALWAYS VISIBLE TOGETHER!)
-   ========================================================================== */
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.24fr) minmax(360px, 1fr);
-  gap: clamp(12px, 1.4vw, 22px);
-  padding: clamp(10px, 1.2vh, 16px) 0 clamp(10px, 1.2vh, 15px);
-  min-height: 0;
-}
-
-/* Left Monumental Handscroll Plate */
-.scroll-plate {
-  position: relative;
+  width: 100vw;
+  height: 100dvh;
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid var(--line);
-  background: #f5efe1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  cursor: zoom-in;
+  background: var(--paper);
 }
 
-.landscape {
+/* Single Full-Bleed Authentic Photograph in Song Celadon-Ink Wash */
+.artwork {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
 }
 
-.landscape img {
+.artwork img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 54% 48%;
-  transition: transform 0.6s var(--ease-out);
-}
-
-.scroll-plate:hover .landscape img {
-  transform: scale(1.015);
+  object-position: 62% 52%;
 }
 
 .ink-render {
   filter: url(#dujiangyan-photo-ink);
 }
 
-/* Soft radial Xuan-paper mist behind upper-left title so typography pops cleanly while mountains & Fish Mouth shine */
-.mist-veil {
+/* Silky Xuan-paper atmospheric mist cradling the left typographic column
+   while leaving the misty mountains, wide Min River & Fish Mouth stone prow luminous */
+.scroll-mist {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 68% 72% at 14% 24%, rgba(246, 240, 226, 0.96) 0%, rgba(246, 240, 226, 0.86) 44%, rgba(246, 240, 226, 0.25) 74%, transparent 100%),
-    linear-gradient(90deg, rgba(246, 240, 226, 0.82) 0%, rgba(246, 240, 226, 0.45) 30%, transparent 56%),
-    linear-gradient(180deg, rgba(246, 240, 226, 0.18) 0%, transparent 22%, transparent 82%, rgba(20, 33, 27, 0.14) 100%);
+    linear-gradient(94deg,
+      rgba(246, 240, 225, 0.97) 0%,
+      rgba(246, 240, 225, 0.93) 26%,
+      rgba(246, 240, 225, 0.72) 41%,
+      rgba(246, 240, 225, 0.22) 56%,
+      rgba(246, 240, 225, 0.0) 70%
+    ),
+    radial-gradient(ellipse 60% 75% at 18% 78%, rgba(246, 240, 225, 0.85) 0%, rgba(246, 240, 225, 0) 74%),
+    linear-gradient(180deg, rgba(246, 240, 225, 0.26) 0%, transparent 16%, transparent 84%, rgba(20, 33, 27, 0.14) 100%);
 }
 
-.hero-copy {
+.paper-grain {
+  position: absolute;
+  inset: 0;
+  background: url("assets/fiber.svg");
+  opacity: 0.48;
+  mix-blend-mode: multiply;
+}
+
+/* Delicate Museum Silk-Scroll Double Hairline Frame */
+.frame-outer {
+  position: absolute;
+  inset: clamp(14px, 1.8vh, 24px);
+  z-index: 4;
+  border: 1px solid rgba(154, 124, 71, 0.42);
+  pointer-events: none;
+}
+
+.frame-inner {
+  position: absolute;
+  inset: clamp(20px, 2.5vh, 32px);
+  z-index: 4;
+  border: 1px solid rgba(154, 124, 71, 0.22);
+  pointer-events: none;
+}
+
+/* Top-Right Subtle Provenance & Water Seal */
+.top-mark {
+  position: absolute;
+  top: clamp(32px, 4.4vh, 52px);
+  right: clamp(36px, 3.6vw, 64px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px 6px 16px;
+  background: rgba(246, 240, 225, 0.72);
+  border: 1px solid rgba(154, 124, 71, 0.34);
+  pointer-events: none;
+}
+
+.provenance {
+  font: italic 600 clamp(14px, 1.15vw, 20px)/1 var(--display);
+  color: var(--ink-mid);
+  letter-spacing: 0.03em;
+}
+
+.seal-icon {
+  width: clamp(24px, 2vw, 32px);
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   LEFT SCULPTURAL POSTER TYPOGRAPHY (TITLE + ONE QUOTE + MINIMAL ENGLISH)
+   ========================================================================== */
+
+.poster-content {
   position: relative;
-  z-index: 3;
-  max-width: min(460px, 66%);
-  padding: clamp(18px, 2.6vh, 36px) clamp(18px, 2.2vw, 36px) 0;
+  z-index: 5;
+  height: 100%;
+  width: min(52vw, 820px);
+  padding: clamp(56px, 8.8vh, 108px) clamp(28px, 3vw, 48px) clamp(56px, 8.5vh, 100px) clamp(54px, 6.2vw, 116px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .hero-title {
@@ -335,864 +253,242 @@ blockquote {
 }
 
 .calligraphy {
-  font: 400 clamp(62px, 6.2vw, 118px)/1.0 var(--brush);
+  font: 400 clamp(88px, 9.6vw, 178px)/0.98 var(--brush);
   color: var(--ink);
   letter-spacing: -0.04em;
-  margin-left: -0.04em;
+  margin-left: -0.05em;
   white-space: nowrap;
-  text-shadow: 0 2px 16px rgba(246, 240, 226, 0.9);
+  text-shadow: 0 3px 20px rgba(246, 240, 225, 0.92);
 }
 
 .eng {
-  font: 600 clamp(34px, 3.4vw, 62px)/1.02 var(--display);
+  font: 600 clamp(44px, 4.5vw, 84px)/1.02 var(--display);
   color: var(--jade-deep);
-  letter-spacing: -0.025em;
-  margin-top: 2px;
+  letter-spacing: -0.02em;
+  margin-top: clamp(4px, 0.8vh, 12px);
 }
 
-.title-rule {
+.brush-rule {
   display: flex;
   align-items: center;
-  gap: 8px;
-  width: min(230px, 72%);
-  margin: clamp(8px, 1.2vh, 15px) 0 clamp(8px, 1.1vh, 13px);
+  gap: 10px;
+  width: min(300px, 65%);
+  margin: clamp(16px, 2.4vh, 28px) 0 clamp(14px, 2vh, 24px);
 }
 
-.title-rule span {
-  width: 34px;
-  height: 2.5px;
+.brush-rule span {
+  width: 48px;
+  height: 3px;
   background: var(--seal);
 }
 
-.title-rule i {
+.brush-rule i {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, var(--gold) 0%, rgba(154, 124, 71, 0.15) 100%);
+  background: linear-gradient(90deg, var(--gold) 0%, rgba(154, 124, 71, 0.08) 100%);
 }
 
-.lead {
-  font: italic 700 clamp(20px, 1.75vw, 31px)/1.2 var(--display);
-  color: var(--ink);
-  text-wrap: balance;
-}
-
-.thesis {
-  margin-top: clamp(6px, 0.9vh, 10px);
-  max-width: 34ch;
-  font: 500 clamp(13px, 1vw, 17px)/1.44 var(--ui);
+.tagline {
+  font: italic 600 clamp(22px, 2vw, 35px)/1.25 var(--display);
   color: var(--ink-mid);
+  letter-spacing: 0.01em;
 }
 
-/* Vertical Chinese Handscroll Colophon */
-.colophon {
-  position: absolute;
-  top: clamp(12px, 1.6vh, 20px);
-  right: clamp(12px, 1.3vw, 18px);
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  padding: 10px 6px 8px;
-  background: rgba(247, 241, 227, 0.88);
-  border: 1px solid rgba(154, 124, 71, 0.45);
-  pointer-events: none;
-}
-
-.colophon-verse {
-  writing-mode: vertical-rl;
-  font: 400 clamp(15px, 1.2vw, 20px)/1 var(--brush);
-  letter-spacing: 0.16em;
-  color: var(--ink);
-}
-
-.colophon-seal {
-  display: inline-block;
-  padding: 2.5px 2.5px 1.5px;
-  border: 1.5px solid var(--seal);
-  color: var(--seal);
-  font: 400 11.5px/1.05 var(--brush);
-  text-align: center;
-}
-
-.plate-credit {
+/* ONE Chinese Quotation Anchor (Lower-Left) */
+.quote-anchor {
   position: relative;
-  z-index: 3;
-  align-self: flex-end;
-  margin: 0 clamp(10px, 1.1vw, 16px) clamp(10px, 1.1vh, 14px);
-  padding: 6px 12px;
-  background: rgba(248, 243, 231, 0.91);
-  border: 1px solid rgba(154, 124, 71, 0.48);
-  font: 500 clamp(11px, 0.8vw, 12.5px)/1.3 var(--ui);
-  color: var(--soft);
-  cursor: default;
+  padding-left: clamp(18px, 1.8vw, 28px);
+  border-left: 3px solid var(--seal);
 }
 
-.plate-credit b {
-  font: 700 clamp(12.5px, 0.92vw, 14.5px)/1 var(--display);
-  color: var(--ink);
-}
-
-/* Right Column: Flow Diagram + 2024 Authentic Field Photo */
-.side-plates {
-  display: grid;
-  grid-template-rows: minmax(0, 1.68fr) auto;
-  gap: clamp(10px, 1.1vh, 14px);
-  min-height: 0;
-}
-
-.diagram-plate {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  padding: clamp(7px, 0.8vh, 10px) clamp(8px, 0.9vw, 12px) clamp(5px, 0.6vh, 8px);
-  background: #f2ebda;
-  border: 1px solid var(--line);
-}
-
-.map {
-  flex: 1 1 0;
-  min-height: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.diagram-cap {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 5px;
-  border-top: 1px solid rgba(154, 124, 71, 0.25);
-  margin-top: 5px;
-  font: italic 600 clamp(12px, 0.9vw, 14px)/1.1 var(--display);
-  color: var(--soft);
-}
-
-.cap-hint {
-  font: 600 11px/1 var(--ui);
-  font-style: normal;
-  color: var(--jade);
-  letter-spacing: 0.02em;
-}
-
-/* Flow Diagram Streamlines & Spotlight States */
-.route {
-  animation: riverDrift 3.6s linear infinite;
-}
-
-.route-spill {
-  animation-duration: 2.8s;
-}
-
-@keyframes riverDrift {
-  to {
-    stroke-dashoffset: -34;
-  }
-}
-
-.focus-glow {
-  opacity: 0;
-  transition: opacity 0.3s var(--ease-out);
-  filter: blur(2.5px);
-}
-
-.poster-frame[data-spot="0"] .glow-0,
-.poster-frame[data-spot="1"] .glow-1,
-.poster-frame[data-spot="2"] .glow-2 {
-  opacity: 0.72;
-}
-
-.pin {
-  cursor: pointer;
-}
-
-.pin .pin-pulse {
-  fill: none;
-  stroke: var(--seal);
-  stroke-width: 2;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.pin .pin-disc {
-  fill: #fbf6e8;
-  stroke: var(--jade-deep);
-  stroke-width: 2.6;
-  transition: fill 0.2s ease, stroke 0.2s ease, transform 0.2s ease;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.pin text {
-  fill: var(--jade-deep);
-  font: 700 19px var(--ui);
-  font-variant-numeric: tabular-nums;
-  pointer-events: none;
-  transition: fill 0.2s ease;
-}
-
-.pin:hover .pin-disc {
-  transform: scale(1.08);
-  stroke: var(--seal);
-}
-
-.pin.active .pin-disc {
-  fill: var(--seal);
-  stroke: #6e2215;
-  transform: scale(1.1);
-}
-
-.pin.active text {
-  fill: #fff8ea;
-}
-
-.pin.active .pin-pulse {
-  animation: pinPulse 2.1s var(--ease-out) infinite;
-}
-
-@keyframes pinPulse {
-  0% {
-    opacity: 0.75;
-    transform: scale(0.95);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.65);
-  }
-}
-
-/* Authentic 2024 South Bridge Framed Field Plate */
-.recent-plate {
-  display: grid;
-  grid-template-columns: clamp(148px, 13vw, 224px) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(12px, 1.3vw, 18px);
-  padding: clamp(8px, 0.9vh, 11px) clamp(10px, 1.1vw, 14px);
-  background: rgba(255, 252, 245, 0.65);
-  border: 1px solid var(--line);
-}
-
-.recent-thumb-btn {
-  display: block;
-  overflow: hidden;
-  padding: 3px;
-  background: #fbf7ec;
-  border: 1px solid var(--line-strong);
-  aspect-ratio: 16 / 10;
-  cursor: zoom-in;
-  transition: border-color 0.2s ease;
-}
-
-.recent-thumb-btn img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s var(--ease-out);
-}
-
-.recent-thumb-btn:hover {
-  border-color: var(--jade-deep);
-}
-
-.recent-thumb-btn:hover img {
-  transform: scale(1.04);
-}
-
-.recent-title {
-  font: 700 clamp(15px, 1.25vw, 21px)/1.12 var(--display);
-  color: var(--ink);
-  margin-bottom: 3px;
-}
-
-.recent-desc {
-  font: 500 clamp(12px, 0.95vw, 15px)/1.36 var(--ui);
-  color: var(--ink-mid);
-  margin-bottom: 5px;
-}
-
-.recent-credit {
-  font: 500 clamp(11px, 0.8vw, 12.5px)/1.3 var(--ui);
-  color: var(--soft);
-}
-
-/* ==========================================================================
-   ZONE 2: THREE CONCISE STAGE-READY ENGINEERING PILLARS
-   ========================================================================== */
-
-.stops-section {
-  padding: 0 0 clamp(10px, 1.2vh, 15px);
-}
-
-.stops-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 1.5vw, 22px);
-}
-
-.stop-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  padding: clamp(11px, 1.3vh, 17px) clamp(14px, 1.4vw, 22px);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--jade);
-  background: rgba(255, 252, 245, 0.62);
-  transition:
-    opacity 0.25s var(--ease-out),
-    background 0.25s var(--ease-out),
-    border-color 0.25s var(--ease-out),
-    transform 0.22s var(--ease-out);
-}
-
-.stop-btn:hover {
-  border-top-color: var(--seal);
-  background: rgba(255, 252, 245, 0.92);
-  transform: translateY(-1px);
-}
-
-/* Effortless stage spotlight: active speaker's pillar pops, others gently recede */
-.poster-frame[data-spot] .stop-btn:not(.active) {
-  opacity: 0.56;
-}
-
-.poster-frame[data-spot] .stop-btn.active {
-  border-color: rgba(166, 58, 40, 0.45);
-  border-top: 3px solid var(--seal);
-  background: linear-gradient(180deg, rgba(166, 58, 40, 0.09) 0%, rgba(255, 252, 245, 0.94) 100%);
-  box-shadow: 0 10px 24px -16px rgba(166, 58, 40, 0.45);
-}
-
-.stop-head {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.stitle {
+.quote-row {
   display: flex;
   align-items: baseline;
-  gap: 9px;
+  gap: clamp(14px, 1.5vw, 24px);
   flex-wrap: wrap;
 }
 
-.num {
-  font: italic 700 clamp(17px, 1.35vw, 24px)/1 var(--display);
-  font-variant-numeric: tabular-nums;
-  color: var(--seal);
-}
-
-.stop-btn b {
-  font: 700 clamp(21px, 1.85vw, 31px)/1.06 var(--display);
-  color: var(--ink);
-  letter-spacing: -0.015em;
-  transition: color 0.18s ease;
-}
-
-.cn {
-  font: 400 clamp(16px, 1.35vw, 23px)/1 var(--brush);
-  color: var(--jade);
-}
-
-.stop-glyph {
-  width: clamp(24px, 1.8vw, 30px);
-  height: clamp(24px, 1.8vw, 30px);
-  color: var(--jade);
-  flex-shrink: 0;
-  transition: color 0.2s ease;
-}
-
-.stop-btn:hover b,
-.stop-btn.active b,
-.stop-btn:hover .stop-glyph,
-.stop-btn.active .stop-glyph {
-  color: var(--seal);
-}
-
-.desc {
-  display: block;
-  font: 500 clamp(13.5px, 1.12vw, 18.5px)/1.42 var(--ui);
-  color: var(--ink-mid);
-}
-
-.desc strong {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-/* ==========================================================================
-   ZONE 3: QUOTATION + ECOLOGICAL MESSAGE + ONE-TAP STAGE MUSIC PLAYER
-   ========================================================================== */
-
-.bottom-band {
-  display: grid;
-  grid-template-columns: minmax(0, 1.62fr) minmax(290px, 0.72fr);
-  align-items: stretch;
-  gap: clamp(12px, 1.5vw, 22px);
-  padding-bottom: clamp(8px, 1vh, 12px);
-}
-
-.quote-block {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(16px, 2vw, 30px);
-  padding: clamp(10px, 1.2vh, 16px) clamp(16px, 1.8vw, 26px);
-  background: linear-gradient(90deg, rgba(166, 58, 40, 0.065) 0%, rgba(26, 76, 68, 0.04) 100%);
-  border: 1px solid rgba(154, 124, 71, 0.42);
-}
-
-.quote-calligraphy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-right: clamp(16px, 2vw, 26px);
-  border-right: 1px solid rgba(166, 58, 40, 0.35);
-}
-
-.quote-calligraphy blockquote {
-  font: 400 clamp(36px, 3.4vw, 58px)/1.02 var(--brush);
-  letter-spacing: 0.08em;
+.quote-zh {
+  font: 400 clamp(48px, 4.8vw, 86px)/1.04 var(--brush);
+  letter-spacing: 0.1em;
   color: var(--ink);
   white-space: nowrap;
 }
 
-.quote-calligraphy cite {
-  display: block;
-  margin-top: 4px;
-  font: italic 600 clamp(12px, 0.92vw, 15px)/1.2 var(--display);
+.quote-src {
+  font: italic 600 clamp(14px, 1.15vw, 20px)/1 var(--display);
   color: var(--soft);
   white-space: nowrap;
 }
 
 .quote-en {
-  font: italic 700 clamp(22px, 2vw, 34px)/1.12 var(--display);
+  margin-top: clamp(8px, 1.1vh, 14px);
+  font: italic 700 clamp(26px, 2.5vw, 44px)/1.12 var(--display);
   color: var(--seal);
-  margin-bottom: 4px;
 }
 
 .quote-link {
-  font: 500 clamp(13.5px, 1.1vw, 18px)/1.4 var(--ui);
-  color: var(--ink);
+  margin-top: clamp(6px, 0.9vh, 11px);
+  font: 500 clamp(14px, 1.12vw, 19px)/1.4 var(--ui);
+  color: var(--ink-mid);
+  max-width: 42ch;
 }
 
-/* Clean One-Tap Stage Music Player */
-.music-card {
+/* ==========================================================================
+   BOTTOM-RIGHT PHOTO CREDIT & DISCREET FLOATING STAGE CONTROLS
+   ========================================================================== */
+
+.photo-credit {
+  position: absolute;
+  left: clamp(54px, 6.2vw, 116px);
+  bottom: clamp(28px, 3.6vh, 44px);
+  z-index: 5;
+  font: 500 clamp(11px, 0.8vw, 13px)/1.2 var(--ui);
+  color: var(--soft);
+  letter-spacing: 0.015em;
+}
+
+.stage-dock {
+  position: absolute;
+  right: clamp(34px, 3.4vw, 60px);
+  bottom: clamp(28px, 3.6vh, 44px);
+  z-index: 6;
   display: flex;
   align-items: center;
-  gap: clamp(12px, 1.2vw, 16px);
-  padding: clamp(10px, 1.2vh, 15px) clamp(14px, 1.4vw, 20px);
-  background: linear-gradient(135deg, rgba(26, 76, 68, 0.08) 0%, rgba(246, 240, 226, 0.72) 100%);
-  border: 1px solid rgba(26, 76, 68, 0.28);
+  gap: 10px;
+  padding: 6px 10px 6px 7px;
+  background: rgba(246, 240, 225, 0.84);
+  border: 1px solid rgba(154, 124, 71, 0.45);
+  border-radius: 999px;
+  opacity: 0.74;
+  transition: opacity 0.22s ease, background 0.22s ease;
 }
 
-.play-btn {
-  width: clamp(44px, 3.4vw, 54px);
-  height: clamp(44px, 3.4vw, 54px);
+.stage-dock:hover,
+.playing .stage-dock {
+  opacity: 1;
+  background: rgba(248, 243, 232, 0.96);
+}
+
+.dock-btn {
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: var(--jade-deep);
-  color: #faf4e6;
   display: grid;
   place-items: center;
-  flex-shrink: 0;
-  transition: background 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
+  color: var(--jade-deep);
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
-.play-btn:hover {
+.dock-btn:hover {
+  background: rgba(26, 76, 68, 0.12);
+}
+
+.dock-play {
+  background: var(--jade-deep);
+  color: #faf4e6;
+}
+
+.dock-play:hover {
   background: #123a33;
   transform: scale(1.05);
 }
 
-.play-btn .icon-pause {
+.dock-play .icon-pause {
   display: none;
 }
 
-.playing .play-btn {
+.playing .dock-play {
   background: var(--seal);
-  box-shadow: 0 0 0 6px rgba(166, 58, 40, 0.16);
 }
 
-.playing .play-btn:hover {
+.playing .dock-play:hover {
   background: var(--seal-deep);
 }
 
-.playing .play-btn .icon-play {
+.playing .dock-play .icon-play {
   display: none;
 }
 
-.playing .play-btn .icon-pause {
+.playing .dock-play .icon-pause {
   display: block;
 }
 
-.music-body {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-.music-head {
+.dock-track {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 7px;
+  flex-direction: column;
+  gap: 4px;
+  width: clamp(86px, 8vw, 132px);
 }
 
-.music-head b {
-  font: italic 700 clamp(18px, 1.45vw, 24px)/1.05 var(--display);
+.dock-title {
+  font: italic 700 13.5px/1 var(--display);
   color: var(--ink);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.clock {
-  font: 600 12.5px/1 var(--ui);
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-mid);
-  flex-shrink: 0;
-}
-
-.soundline {
-  position: relative;
-  height: 6px;
-  background: rgba(154, 124, 71, 0.26);
-  border-radius: 3px;
+.dock-bar {
+  height: 3px;
+  background: rgba(154, 124, 71, 0.3);
+  border-radius: 2px;
   overflow: hidden;
   cursor: pointer;
 }
 
-.soundline i {
+.dock-bar i {
   display: block;
   height: 100%;
   width: var(--progress, 0%);
   background: linear-gradient(90deg, var(--jade-deep) 0%, var(--seal) 100%);
-  border-radius: 3px;
   transition: width 0.08s linear;
 }
 
-.music-sub {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 6px;
-  font: 600 11px/1.2 var(--ui);
+.dock-clock {
+  font: 600 11.5px/1 var(--ui);
+  font-variant-numeric: tabular-nums;
   color: var(--soft);
+  min-width: 30px;
 }
 
-.audio-swap {
-  cursor: pointer;
-  color: var(--jade);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  opacity: 0.78;
-  transition: opacity 0.18s ease, color 0.18s ease;
+.dock-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(154, 124, 71, 0.35);
 }
 
-.audio-swap:hover {
-  opacity: 1;
-  color: var(--seal);
-}
-
-/* Slim Colophon Footer */
-.colophon-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: clamp(6px, 0.8vh, 9px) 0 clamp(7px, 0.9vh, 10px);
-  border-top: 1px solid var(--line);
-  font: 600 11px/1.2 var(--ui);
-  letter-spacing: 0.08em;
-  color: var(--soft);
-}
-
-.footer-links {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  letter-spacing: 0.02em;
-  font-weight: 500;
-}
-
-/* ==========================================================================
-   SIMPLE PHOTO LIGHTBOX MODAL
-   ========================================================================== */
-
-dialog {
-  background: var(--paper) url("assets/fiber.svg");
-  color: var(--ink);
-  border: 1px solid var(--line-strong);
-  border-top: 4px solid var(--jade-deep);
-  box-shadow: 0 28px 70px -16px rgba(15, 26, 21, 0.55);
-  padding: 16px clamp(16px, 2.4vw, 28px) 22px;
-  width: min(920px, 94vw);
-  max-height: 94dvh;
-}
-
-dialog::backdrop {
-  background: rgba(18, 29, 24, 0.8);
-  backdrop-filter: blur(3px);
-}
-
-.sheetbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-}
-
-.sheetbar h2 {
-  font: italic 700 clamp(20px, 1.8vw, 26px)/1.1 var(--display);
-  color: var(--ink);
-}
-
-.sheetbar button {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  font: 400 28px/1 var(--display);
-  color: var(--ink-mid);
-  border-radius: 2px;
-}
-
-.sheetbar button:hover {
-  background: rgba(166, 58, 40, 0.1);
-  color: var(--seal);
-}
-
-#photo-modal img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  max-height: 70dvh;
-  margin: 12px auto 10px;
-  object-fit: contain;
-  border: 1px solid var(--line-strong);
-}
-
-.modal-note {
-  font: italic 600 15.5px/1.4 var(--display);
-  color: var(--ink-mid);
-}
-
-.photo-credit {
-  margin-top: 4px;
-  font: 500 12px/1.45 var(--ui);
-  color: var(--soft);
-}
-
-/* ==========================================================================
-   COMPACT LAPTOP HEIGHTS (e.g. 1280×720) — SINGLE-SCREEN GUARANTEE
-   ========================================================================== */
-
-@media (max-height: 780px) and (min-width: 960px) {
-  .poster-shell {
-    padding: 6px 12px;
-  }
-  .poster-frame {
-    min-height: calc(100dvh - 12px);
-    padding: 0 22px;
-  }
-  .masthead {
-    padding: 6px 0 5px;
-  }
-  .hero-grid {
-    padding: 7px 0 7px;
-    gap: 12px;
-  }
-  .hero-copy {
-    padding: 12px 18px 0;
-  }
-  .calligraphy {
-    font-size: clamp(50px, 5.4vw, 82px);
-  }
-  .eng {
-    font-size: clamp(28px, 2.8vw, 42px);
-  }
-  .lead {
-    font-size: clamp(17px, 1.45vw, 23px);
-  }
-  .thesis {
-    font-size: 12.5px;
-  }
-  .recent-plate {
-    grid-template-columns: 132px minmax(0, 1fr);
-    padding: 6px 10px;
-  }
-  .recent-title {
-    font-size: 15px;
-  }
-  .recent-desc {
-    font-size: 12px;
-    margin-bottom: 3px;
-  }
-  .stops-section {
-    padding-bottom: 7px;
-  }
-  .stop-btn {
-    padding: 8px 13px;
-  }
-  .stop-btn b {
-    font-size: 20px;
-  }
-  .desc {
-    font-size: 13px;
-    line-height: 1.35;
-  }
-  .bottom-band {
-    padding-bottom: 6px;
-  }
-  .quote-block {
-    padding: 7px 14px;
-  }
-  .quote-calligraphy blockquote {
-    font-size: 34px;
-  }
-  .quote-en {
-    font-size: 21px;
-  }
-  .quote-link {
-    font-size: 13px;
-  }
-  .music-card {
-    padding: 7px 13px;
-  }
-  .play-btn {
-    width: 40px;
-    height: 40px;
-  }
-  .colophon-footer {
-    padding: 4px 0 5px;
-  }
-}
-
-/* ==========================================================================
-   TABLET & MOBILE STACKED VIEW (<= 959px)
-   ========================================================================== */
-
-@media (max-width: 959px) {
-  .poster-shell {
-    padding: 8px;
-  }
-  .poster-frame {
-    min-height: auto;
-    display: block;
-    padding: 0 15px 6px;
-  }
-  .poster-frame::before {
-    inset: 4px;
-  }
-  .masthead {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .mast-id {
-    flex: 1 1 auto;
-  }
-  .mast-project {
-    font-size: 10.5px;
-    letter-spacing: 0.09em;
-    white-space: normal;
-  }
-  .mast-category,
-  .mast-sep,
-  .mast-loc {
-    display: none;
-  }
-  .btn-fs {
-    padding: 5px 9px;
-    font-size: 11px;
-  }
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .scroll-plate {
-    min-height: 330px;
-  }
-  .mist-veil {
-    background:
-      linear-gradient(180deg, rgba(246, 240, 226, 0.95) 0%, rgba(246, 240, 226, 0.84) 58%, rgba(246, 240, 226, 0.22) 100%);
-  }
-  .hero-copy {
-    max-width: none;
-    padding: 18px 54px 14px 16px;
-  }
-  .side-plates {
-    grid-template-rows: auto auto;
-  }
-  .map {
-    flex: none;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 19 / 10;
-  }
-  .recent-plate {
-    grid-template-columns: 124px minmax(0, 1fr);
-  }
-  .stops-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .bottom-band {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .quote-block {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .quote-calligraphy {
-    align-items: flex-start;
-    padding-right: 0;
-    padding-bottom: 8px;
-    border-right: 0;
-    border-bottom: 1px solid rgba(166, 58, 40, 0.3);
-  }
-  .colophon-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .route,
-  .pin.active .pin-pulse {
-    animation: none !important;
-  }
-  * {
-    transition-duration: 0.01ms !important;
-  }
+/* Static image export mode (?static=1) & print hide controls cleanly */
+.static-mode .stage-dock {
+  display: none !important;
 }
 
 @media print {
-  body {
-    background: var(--paper);
-  }
-  .poster-shell {
-    padding: 0;
-  }
-  .poster-frame {
-    box-shadow: none;
-    border: 0;
-  }
-  .btn-fs,
-  .audio-swap,
-  .cap-hint,
-  dialog {
+  .stage-dock {
     display: none !important;
+  }
+}
+
+/* Narrow / portrait view adaptation */
+@media (max-width: 820px) {
+  .poster-content {
+    width: 100%;
+    padding: 72px 28px 92px 28px;
+  }
+  .scroll-mist {
+    background:
+      linear-gradient(180deg,
+        rgba(246, 240, 225, 0.94) 0%,
+        rgba(246, 240, 225, 0.72) 48%,
+        rgba(246, 240, 225, 0.88) 100%
+      );
+  }
+  .photo-credit {
+    left: 28px;
+    right: 28px;
+    bottom: 66px;
+    font-size: 10.5px;
+  }
+  .stage-dock {
+    right: 24px;
+    bottom: 22px;
   }
 }

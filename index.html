@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f6f0e2">
-  <title>Dujiangyan · Working With Nature</title>
+  <meta name="theme-color" content="#f5efe0">
+  <title>Dujiangyan · 道法自然</title>
   <link rel="icon" href="assets/seal.svg">
   <link rel="preload" as="image" href="assets/yuzui-2020.jpg">
-  <link rel="preload" as="image" href="assets/nanqiao-2024.jpg">
-  <link rel="preload" href="assets/inscription.woff2?v=4" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/inscription.woff2?v=5" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="atlas.css?v=5">
+  <link rel="stylesheet" href="atlas.css?v=6">
 </head>
 <body>
-  <!-- Non-geometric Song celadon-ink wash applied strictly to the authentic Fish Mouth photograph (zero shape distortion) -->
+  <!-- Song Qinglv celadon-ink wash applied strictly to the single authentic Fish Mouth photograph (zero geometry distortion) -->
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none">
     <defs>
       <filter id="dujiangyan-photo-ink" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -22,322 +22,92 @@
           values=".22 .60 .18 0 0  .22 .60 .18 0 0  .22 .60 .18 0 0  0 0 0 1 0" result="luma"/>
         <feGaussianBlur in="luma" stdDeviation=".42" result="softLuma"/>
         <feMorphology in="softLuma" operator="dilate" radius=".95" result="neighbor"/>
-        <feComposite in="neighbor" in2="softLuma" operator="arithmetic" k1="0" k2="-1.16" k3="1.16" k4="1" result="brushEdge"/>
+        <feComposite in="neighbor" in2="softLuma" operator="arithmetic" k1="0" k2="-1.14" k3="1.14" k4="1" result="brushEdge"/>
         <feComponentTransfer in="softLuma" result="mineralWash">
           <feFuncR type="table" tableValues=".062 .118 .212 .340 .510 .692 .832 .922 .970"/>
           <feFuncG type="table" tableValues=".118 .202 .328 .472 .628 .768 .866 .924 .960"/>
           <feFuncB type="table" tableValues=".115 .192 .306 .438 .576 .704 .800 .868 .916"/>
         </feComponentTransfer>
-        <feColorMatrix in="SourceGraphic" type="saturate" values=".62" result="softOrig"/>
-        <feComposite in="mineralWash" in2="softOrig" operator="arithmetic" k1="0" k2=".80" k3=".20" k4="0" result="celadonTone"/>
+        <feColorMatrix in="SourceGraphic" type="saturate" values=".64" result="softOrig"/>
+        <feComposite in="mineralWash" in2="softOrig" operator="arithmetic" k1="0" k2=".78" k3=".22" k4="0" result="celadonTone"/>
         <feBlend in="brushEdge" in2="celadonTone" mode="multiply" result="inkWash"/>
         <feTurbulence type="fractalNoise" baseFrequency=".52 .76" numOctaves="2" seed="71" stitchTiles="stitch" result="fibers"/>
         <feColorMatrix in="fibers" type="matrix"
-          values=".038 0 0 0 .966  .038 0 0 0 .966  .038 0 0 0 .966  0 0 0 0 1" result="paperWeave"/>
+          values=".036 0 0 0 .968  .036 0 0 0 .968  .036 0 0 0 .968  0 0 0 0 1" result="paperWeave"/>
         <feBlend in="inkWash" in2="paperWeave" mode="multiply"/>
         <feComposite in2="SourceAlpha" operator="in"/>
       </filter>
     </defs>
   </svg>
 
-  <div class="poster-shell">
-    <main class="poster-frame" id="poster">
+  <main class="poster" aria-label="Dujiangyan digital poster">
+    <!-- THE SINGLE AUTHENTIC PHOTOGRAPH (Full-bleed Song celadon-ink handscroll canvas) -->
+    <figure class="artwork">
+      <img class="ink-render" width="1920" height="1440" src="assets/yuzui-2020.jpg"
+           alt="Fish Mouth (Yuzui) stone levee dividing the Min River at Dujiangyan beneath misty Sichuan mountains.">
+      <div class="scroll-mist" aria-hidden="true"></div>
+      <div class="paper-grain" aria-hidden="true"></div>
+    </figure>
 
-      <!-- SLIM EXHIBITION MASTHEAD -->
-      <header class="masthead">
-        <div class="mast-id">
-          <img src="assets/seal.svg" width="30" height="30" alt="Water seal emblem">
-          <span class="mast-project">Period 2 · Green Poster Project</span>
-          <span class="mast-sep" aria-hidden="true"></span>
-          <span class="mast-category">Engineering Projects · Working With Nature</span>
-        </div>
-        <div class="mast-right">
-          <span class="mast-loc">Sichuan, China · Built 256 BCE</span>
-          <button type="button" id="project" class="btn-fs" title="Full screen (F)" aria-label="Enter full screen">
-            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5l-5 5M6.5 13.5h-4v-4M2.5 13.5l5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Full screen</span>
-          </button>
-        </div>
-      </header>
+    <!-- Museum exhibition double hairline frame -->
+    <div class="frame-outer" aria-hidden="true"></div>
+    <div class="frame-inner" aria-hidden="true"></div>
 
-      <!-- ZONE 1: DUAL-PLATE VISUAL CENTERPIECE (HERO HANDSCROLL + FLOW DIAGRAM & 2024 PHOTO) -->
-      <section class="hero-grid" aria-label="Dujiangyan main visuals">
-
-        <!-- Left Monumental Handscroll Plate -->
-        <div class="scroll-plate" id="hero-plate" role="button" tabindex="0" aria-label="View original Fish Mouth photograph">
-          <div class="landscape">
-            <img class="ink-render" width="1920" height="1440" src="assets/yuzui-2020.jpg"
-                 alt="Celadon ink-wash view of a real photograph at Fish Mouth, where the stone levee divides the Min River beneath misty Sichuan mountains.">
-            <div class="mist-veil" aria-hidden="true"></div>
-          </div>
-
-          <div class="hero-copy">
-            <h1 class="hero-title">
-              <span class="calligraphy" lang="zh">都江堰</span>
-              <span class="eng">Dujiangyan</span>
-            </h1>
-            <div class="title-rule" aria-hidden="true"><span></span><i></i></div>
-            <p class="lead">How do you water the fields<br>without blocking the river?</p>
-            <p class="thesis">2,280 years of damless engineering guiding the Min River with its own slope and curve.</p>
-          </div>
-
-          <!-- Traditional handscroll vertical colophon -->
-          <div class="colophon" aria-hidden="true">
-            <span class="colophon-verse" lang="zh">山川共生</span>
-            <b class="colophon-seal" lang="zh">水<br>记</b>
-          </div>
-
-          <!-- Clean photo credit -->
-          <p class="plate-credit">
-            <b>Yuzui · Fish Mouth</b> · Photo:
-            <a href="https://commons.wikimedia.org/wiki/File:%E9%83%BD%E6%B1%9F%E5%A0%B0%E9%B1%BC%E5%98%B4.jpg" target="_blank" rel="noopener">星星 · 22 May 2020 · Wikimedia&nbsp;Commons&#8239;↗</a>
-          </p>
-        </div>
-
-        <!-- Right Visual Column: Always-Visible Flow Diagram + Framed 2024 South Bridge Photo -->
-        <div class="side-plates">
-
-          <!-- Always-Visible Interactive Hydrographic Flow Diagram -->
-          <figure class="diagram-plate" id="diagram-plate">
-            <svg class="map" viewBox="0 0 760 400" role="group" aria-labelledby="river-title" xmlns="http://www.w3.org/2000/svg">
-              <title id="river-title">How Dujiangyan works: Min River splits at 1 Fish Mouth into Outer River and Inner River; 2 Flying Sand Weir spills excess floodwater and sand back; 3 Bottle Neck feeds steady water to the Chengdu Plain.</title>
-              <defs>
-                <linearGradient id="map-bg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#f4eddc"/>
-                  <stop offset="100%" stop-color="#e9e0c9"/>
-                </linearGradient>
-                <linearGradient id="outer-water" x1="0" y1="0" x2="0.2" y2="1">
-                  <stop offset="0%" stop-color="#1e534c"/>
-                  <stop offset="55%" stop-color="#2c685e"/>
-                  <stop offset="100%" stop-color="#1c4741"/>
-                </linearGradient>
-                <linearGradient id="inner-water" x1="0" y1="0" x2="1" y2="0.8">
-                  <stop offset="0%" stop-color="#2c6b60"/>
-                  <stop offset="55%" stop-color="#3c8072"/>
-                  <stop offset="100%" stop-color="#4c907f"/>
-                </linearGradient>
-                <linearGradient id="spill-water" x1="1" y1="0" x2="0" y2="0.25">
-                  <stop offset="0%" stop-color="#5ca090"/>
-                  <stop offset="100%" stop-color="#87b6a4"/>
-                </linearGradient>
-                <linearGradient id="hill-yulei" x1="0.2" y1="0" x2="0.8" y2="1">
-                  <stop offset="0%" stop-color="#bcc6b1" stop-opacity=".85"/>
-                  <stop offset="100%" stop-color="#d5d6bf" stop-opacity=".42"/>
-                </linearGradient>
-                <pattern id="crops" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
-                  <path d="M0 0V8" stroke="#456345" stroke-opacity=".32" stroke-width="1.5"/>
-                </pattern>
-                <marker id="arrow" viewBox="0 0 12 12" markerWidth="7.5" markerHeight="7.5" refX="9" refY="6" orient="auto">
-                  <path d="M2 2l7 4-7 4" fill="none" stroke="#fbf5e4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-                <marker id="arrow-gold" viewBox="0 0 12 12" markerWidth="7.5" markerHeight="7.5" refX="9" refY="6" orient="auto">
-                  <path d="M2 2l7 4-7 4" fill="none" stroke="#ffedc2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-                <clipPath id="map-clip"><rect width="760" height="400" rx="2"/></clipPath>
-              </defs>
-
-              <g clip-path="url(#map-clip)">
-                <rect width="760" height="400" fill="url(#map-bg)"/>
-
-                <!-- Western mountain foothills -->
-                <path fill="#c8cfbc" fill-opacity=".62" d="M0 0h288c-36 30-66 56-124 52-60-4-82 24-126 48C18 112 8 115 0 120Z"/>
-                <g fill="none" stroke="#7e907e" stroke-width="1" opacity=".48">
-                  <path d="M-8 34Q48 74 114 30T260 2"/>
-                  <path d="M-10 58Q52 98 124 48T285 0"/>
-                  <path d="M-6 84Q60 116 136 68T272 34"/>
-                </g>
-
-                <!-- Mount Yulei ridge -->
-                <path fill="url(#hill-yulei)" d="M760 44c-58-4-126 26-148 70-44 14-102 20-124 60-18 34-6 50-24 78-20 30 34 58 76 34 44-26 76-22 104-56 24-28 68-40 116-34Z"/>
-                <g fill="none" stroke="#748675" stroke-width="1" opacity=".52">
-                  <path d="M492 228c42-22 18-62 100-74 64-8 56-56 168-72"/>
-                  <path d="M506 242c48-20 28-64 96-70 68-6 56-56 160-70"/>
-                  <path d="M522 256c48-18 38-60 96-66 70-4 52-56 144-68"/>
-                </g>
-
-                <!-- Chengdu Plain irrigated terraces -->
-                <g stroke="#f4ecd8" stroke-width="3" stroke-linejoin="round">
-                  <path fill="#a9bc92" d="M522 302l68-52 54 16-60 54Z"/>
-                  <path fill="#c8ba8c" d="M590 322l62-54 62 18-58 64Z"/>
-                  <path fill="#8faa7f" d="M554 384l46-48 54 18-44 50Z"/>
-                  <path fill="#d1c298" d="M490 356l48-44 50 16-40 48Z"/>
-                  <path fill="#9eb588" d="M616 402l46-48 70 22-26 32Z"/>
-                  <path fill="#b8c39b" d="M664 344l58-48 42 14-42 54Z"/>
-                </g>
-                <path d="M522 302l68-52 54 16-60 54ZM590 322l62-54 62 18-58 64ZM554 384l46-48 54 18-44 50ZM490 356l48-44 50 16-40 48ZM616 402l46-48 70 22-26 32ZM664 344l58-48 42 14-42 54Z" fill="url(#crops)" opacity=".65" pointer-events="none"/>
-
-                <!-- River bank shorelines -->
-                <g fill="none" stroke="#f7f0de" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M168-28C170 34 198 68 242 102c70 54 94 84 78 156-12 56-40 96-4 176" stroke-width="78"/>
-                  <path d="M246 106c34 24 74 36 130 37 70 1 92 24 88 62-4 26-4 48 18 70 42 42 96 54 146 70 52 16 90 36 150 54" stroke-width="56"/>
-                </g>
-
-                <!-- Outer & Inner River Channels -->
-                <path d="M168-28C170 34 198 68 242 102c70 54 94 84 78 156-12 56-40 96-4 176" fill="none" stroke="url(#outer-water)" stroke-width="58" stroke-linecap="round"/>
-                <path d="M246 106c34 24 74 36 130 37 70 1 92 24 88 62-4 26-4 48 18 70 42 42 96 54 146 70 52 16 90 36 150 54" fill="none" stroke="url(#inner-water)" stroke-width="40" stroke-linecap="round"/>
-
-                <!-- Fish Mouth stone divider prow -->
-                <path d="M232 94c14 6 35 20 48 34-13 11-27 17-40 17 5-17 2-35-8-51Z" fill="#dfd5bd" stroke="#6d6856" stroke-width="1.8"/>
-
-                <!-- Flying Sand Weir spillover -->
-                <path d="M464 214c-38 22-94 34-146 29" fill="none" stroke="url(#spill-water)" stroke-width="20" stroke-linecap="round"/>
-                <path d="M434 220l-11 21" fill="none" stroke="#efe2bf" stroke-width="5.5" stroke-linecap="round"/>
-                <path d="M434 220l-11 21" fill="none" stroke="#8a7449" stroke-width="1.8" stroke-dasharray="3 3.5" stroke-linecap="round"/>
-
-                <!-- Bottle Neck gorge walls -->
-                <path d="M474 232l-11 11M492 235l-11 11" stroke="#efe4c6" stroke-width="6.5" stroke-linecap="round"/>
-                <path d="M474 232l-11 11M492 235l-11 11" stroke="#595749" stroke-width="2" stroke-linecap="round"/>
-
-                <!-- Spotlight glow segments (activated on 1 / 2 / 3) -->
-                <path class="focus-glow glow-0" d="M174 8c12 42 35 70 70 98 66 52 88 82 74 150M248 108c34 24 76 35 128 35" fill="none" stroke="#fff3cf" stroke-width="6" stroke-linecap="round"/>
-                <path class="focus-glow glow-1" d="M462 214c-36 22-90 34-140 28" fill="none" stroke="#ffd5a3" stroke-width="6.5" stroke-linecap="round"/>
-                <path class="focus-glow glow-2" d="M466 218c-2 22 0 38 18 56 40 40 94 54 144 70l66 22" fill="none" stroke="#d4f6e1" stroke-width="6" stroke-linecap="round"/>
-
-                <!-- Animated flowing streamlines -->
-                <g class="route" fill="none" stroke="#fbf4df" stroke-width="2.2" stroke-dasharray="9 8" marker-end="url(#arrow)" stroke-linecap="round">
-                  <path d="M174 14q13 36 44 64l27 24"/>
-                  <path d="M252 110c66 56 80 78 65 158-14 62-17 80-4 120"/>
-                  <path d="M262 116q42 26 114 27c74 1 88 22 79 70-6 24-3 41 19 61 44 40 92 52 156 74l62 21"/>
-                </g>
-                <g class="route route-spill" fill="none" stroke="#ffedc2" stroke-width="2.1" stroke-dasharray="6 6" marker-end="url(#arrow-gold)" stroke-linecap="round">
-                  <path d="M448 220q-38 24-104 22"/>
-                </g>
-
-                <!-- Back-of-room readable labels -->
-                <g font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" letter-spacing="1.2">
-                  <text x="26" y="34" font-size="14" fill="#173e37">MIN RIVER</text>
-                  <text x="26" y="51" font-size="11" font-weight="500" letter-spacing=".3" fill="#4c5c53">Mountain source</text>
-
-                  <text x="48" y="256" font-size="14" fill="#173e37">OUTER RIVER</text>
-                  <text x="48" y="273" font-size="11" font-weight="500" letter-spacing=".3" fill="#4c5c53">Floodway downstream</text>
-
-                  <text x="386" y="102" font-size="14" fill="#173e37">INNER RIVER</text>
-                  <text x="386" y="119" font-size="11" font-weight="500" letter-spacing=".3" fill="#4c5c53">Toward farms</text>
-
-                  <text x="562" y="256" font-size="14" fill="#21402e">CHENGDU PLAIN</text>
-                  <text x="562" y="273" font-size="11" font-weight="500" letter-spacing=".3" fill="#445742">Irrigated farmland</text>
-                </g>
-
-                <!-- Compass N -->
-                <g transform="translate(716,44)" fill="#1b423b">
-                  <circle cx="0" cy="0" r="17" fill="#f5efe0" fill-opacity=".8" stroke="#9a7c47" stroke-width="1"/>
-                  <path d="M0-12l4 12-4-3-4 3Z"/>
-                  <path d="M0 12l3-10-3 2-3-2Z" fill="#9a7c47" fill-opacity=".55"/>
-                  <text x="0" y="-20" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="13">N</text>
-                </g>
-
-                <!-- Numbered Interactive Pins (1, 2, 3) -->
-                <g class="pin" data-idx="0">
-                  <circle class="pin-pulse" cx="254" cy="112" r="22"/>
-                  <circle class="pin-disc" cx="254" cy="112" r="18"/>
-                  <text x="254" y="118.5" text-anchor="middle">1</text>
-                </g>
-                <g class="pin" data-idx="1">
-                  <circle class="pin-pulse" cx="394" cy="237" r="22"/>
-                  <circle class="pin-disc" cx="394" cy="237" r="18"/>
-                  <text x="394" y="243.5" text-anchor="middle">2</text>
-                </g>
-                <g class="pin" data-idx="2">
-                  <circle class="pin-pulse" cx="480" cy="252" r="22"/>
-                  <circle class="pin-disc" cx="480" cy="252" r="18"/>
-                  <text x="480" y="258.5" text-anchor="middle">3</text>
-                </g>
-              </g>
-            </svg>
-            <figcaption class="diagram-cap">
-              <span>How the System Works · Schematic Flow</span>
-              <span class="cap-hint">Tap 1 · 2 · 3 to spotlight</span>
-            </figcaption>
-          </figure>
-
-          <!-- Framed Authentic 2024 South Bridge Field Photograph -->
-          <div class="recent-plate">
-            <button type="button" class="recent-thumb-btn" id="show-recent" aria-label="Enlarge 2024 South Bridge photograph">
-              <img src="assets/nanqiao-2024.jpg" alt="South Bridge above the emerald-green Inner River downstream of Bottle Neck, May 2024" width="240" height="160">
-            </button>
-            <div class="recent-meta">
-              <div class="recent-title">Inner River Today · South Bridge</div>
-              <p class="recent-desc">Fast-flowing jade canal below Bottle Neck, still irrigating the Chengdu Plain.</p>
-              <p class="recent-credit">
-                Photo: <a href="https://commons.wikimedia.org/wiki/File:%E9%83%BD%E6%B1%9F%E5%A0%B0%E5%8D%97%E6%A1%A5_2024-05-01_01.jpg" target="_blank" rel="noopener">Kcx36 · 1 May 2024 · Wikimedia&nbsp;Commons&#8239;↗</a>
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- ZONE 2: THREE CONCISE STAGE-READY ENGINEERING PILLARS -->
-      <section class="stops-section" aria-label="Three parts of Dujiangyan">
-        <div id="stops" class="stops-grid"></div>
-      </section>
-
-      <!-- ZONE 3: QUOTATION + ECOLOGICAL MESSAGE + ONE-TAP STAGE MUSIC PLAYER -->
-      <section class="bottom-band" aria-label="Ecological quotation and group background music">
-
-        <div class="quote-block">
-          <div class="quote-calligraphy">
-            <blockquote lang="zh">道法自然</blockquote>
-            <cite><a href="https://ctext.org/dao-de-jing/zh" target="_blank" rel="noopener">Dao De Jing · Ch.&nbsp;25&#8239;↗</a></cite>
-          </div>
-          <div class="quote-meaning">
-            <p class="quote-en">“The Way follows nature.”</p>
-            <p class="quote-link">Instead of blocking the river with a dam, Dujiangyan uses its natural curve and slope to nourish farms while letting floods pass safely downstream.</p>
-          </div>
-        </div>
-
-        <div class="music-card" aria-label="Group background music player">
-          <button type="button" id="play" class="play-btn" aria-label="Play group background music">
-            <svg class="icon-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.2 2.6 13.4 8l-9.2 5.4Z" fill="currentColor"/></svg>
-            <svg class="icon-pause" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="3.5" y="2.8" width="3.2" height="10.4" rx="0.8" fill="currentColor"/><rect x="9.3" y="2.8" width="3.2" height="10.4" rx="0.8" fill="currentColor"/></svg>
-          </button>
-
-          <div class="music-body">
-            <div class="music-head">
-              <b id="track-name">River in Two</b>
-              <span id="clock" class="clock">0:00 / 0:16</span>
-            </div>
-            <div class="soundline" id="soundline" role="slider" tabindex="0" aria-label="Audio progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-              <i></i>
-            </div>
-            <div class="music-sub">
-              <span>Group Original Music</span>
-              <label class="audio-swap" title="Load your group's own MP3 or WAV audio file">
-                <input type="file" id="audio-file" accept="audio/*" hidden>
-                <span>Load audio file</span>
-              </label>
-            </div>
-          </div>
-
-          <audio id="bgm" src="River-in-Two-Demo.wav" preload="metadata"></audio>
-        </div>
-
-      </section>
-
-      <!-- SLIM COLOPHON FOOTER -->
-      <footer class="colophon-footer">
-        <span>DUJIANGYAN IRRIGATION SYSTEM · UNESCO WORLD HERITAGE</span>
-        <div class="footer-links">
-          <span>Photos: CC BY-SA 4.0 (Wikimedia Commons)</span>
-          <span aria-hidden="true">·</span>
-          <a href="https://whc.unesco.org/en/list/1001/" target="_blank" rel="noopener">Source: UNESCO&#8239;↗</a>
-        </div>
-      </footer>
-
-    </main>
-  </div>
-
-  <!-- SIMPLE LIGHTBOX FOR ENLARGING AUTHENTIC PHOTOS ON STAGE (TAP ANYWHERE TO CLOSE) -->
-  <dialog id="photo-modal" aria-labelledby="modal-title">
-    <div class="sheetbar">
-      <h2 id="modal-title">Photo</h2>
-      <form method="dialog"><button aria-label="Close">×</button></form>
+    <!-- Top-right subtle exhibition provenance & seal -->
+    <div class="top-mark">
+      <span class="provenance">Sichuan, China · 256 BCE</span>
+      <img class="seal-icon" src="assets/seal.svg" width="32" height="32" alt="">
     </div>
-    <img id="modal-img" src="" alt="">
-    <p id="modal-desc" class="modal-note"></p>
-    <p id="modal-credit" class="photo-credit"></p>
-  </dialog>
 
-  <script src="atlas.js?v=4"></script>
+    <!-- Left sculptural editorial composition: Title + ONE Chinese Quotation + Minimal English -->
+    <div class="poster-content">
+      <div class="title-block">
+        <h1 class="hero-title">
+          <span class="calligraphy" lang="zh">都江堰</span>
+          <span class="eng">Dujiangyan</span>
+        </h1>
+        <div class="brush-rule" aria-hidden="true"><span></span><i></i></div>
+        <p class="tagline">Working With Nature · Guiding the Min River</p>
+      </div>
+
+      <section class="quote-anchor" aria-label="Chinese quotation and ecological message">
+        <div class="quote-row">
+          <blockquote class="quote-zh" lang="zh">道法自然</blockquote>
+          <cite class="quote-src">Dao De Jing · Ch. 25</cite>
+        </div>
+        <p class="quote-en">“The Way follows nature.”</p>
+        <p class="quote-link">Shaping the flow with the river — never blocking it.</p>
+      </section>
+    </div>
+
+    <!-- Bottom-right required photo credit (Creator · Date · Source) -->
+    <p class="photo-credit">
+      Yuzui (Fish Mouth) · Photo:
+      <a href="https://commons.wikimedia.org/wiki/File:%E9%83%BD%E6%B1%9F%E5%A0%B0%E9%B1%BC%E5%98%B4.jpg" target="_blank" rel="noopener">星星 · 22 May 2020 · Wikimedia&nbsp;Commons</a>
+      · CC BY-SA 4.0
+    </p>
+
+    <!-- Discreet floating stage controls (Play existing group music / Full screen; hidden in print/static export) -->
+    <div class="stage-dock" aria-label="Presentation audio and fullscreen controls">
+      <button type="button" id="play" class="dock-btn dock-play" title="Play / Pause music (Space)" aria-label="Play background music">
+        <svg class="icon-play" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.2 2.6 13.4 8l-9.2 5.4Z" fill="currentColor"/></svg>
+        <svg class="icon-pause" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="3.5" y="2.8" width="3.2" height="10.4" rx="0.8" fill="currentColor"/><rect x="9.3" y="2.8" width="3.2" height="10.4" rx="0.8" fill="currentColor"/></svg>
+      </button>
+      <div class="dock-track">
+        <span class="dock-title">River in Two</span>
+        <div class="dock-bar" id="soundline" aria-hidden="true"><i></i></div>
+      </div>
+      <span id="clock" class="dock-clock">0:00</span>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button type="button" id="project" class="dock-btn" title="Full screen (F)" aria-label="Toggle full screen">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5l-5 5M6.5 13.5h-4v-4M2.5 13.5l5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Unchanged original music file -->
+    <audio id="bgm" src="River-in-Two-Demo.wav" preload="metadata"></audio>
+  </main>
+
+  <script src="atlas.js?v=6"></script>
 </body>
 </html>
