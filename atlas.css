@@ -335,18 +335,8 @@ a:focus-visible {
 }
 
 /* ==========================================================================
-   BOTTOM-RIGHT PHOTO CREDIT & DISCREET FLOATING STAGE CONTROLS
+   DISCREET FLOATING STAGE CONTROLS
    ========================================================================== */
-
-.photo-credit {
-  position: absolute;
-  left: clamp(54px, 6.2vw, 116px);
-  bottom: clamp(28px, 3.6vh, 44px);
-  z-index: 5;
-  font: 500 clamp(11px, 0.8vw, 13px)/1.2 var(--ui);
-  color: var(--soft);
-  letter-spacing: 0.015em;
-}
 
 .stage-dock {
   position: absolute;
@@ -480,12 +470,6 @@ a:focus-visible {
         rgba(246, 240, 225, 0.72) 48%,
         rgba(246, 240, 225, 0.88) 100%
       );
-  }
-  .photo-credit {
-    left: 28px;
-    right: 28px;
-    bottom: 66px;
-    font-size: 10.5px;
   }
   .stage-dock {
     right: 24px;
