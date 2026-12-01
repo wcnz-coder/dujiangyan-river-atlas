@@ -6,6 +6,7 @@ const playBtn = $('#play');
 const clockEl = $('#clock');
 const soundline = $('#soundline');
 const fsBtn = $('#project');
+bgm.loop = true;
 
 // Support ?static=1 for clean borderless static poster capture
 if (new URLSearchParams(location.search).get('static') === '1') {
@@ -48,13 +49,6 @@ bgm.addEventListener('play', () => {
 bgm.addEventListener('pause', () => {
   document.body.classList.remove('playing');
   playBtn.setAttribute('aria-label', 'Play background music');
-});
-
-bgm.addEventListener('ended', () => {
-  document.body.classList.remove('playing');
-  playBtn.setAttribute('aria-label', 'Play background music');
-  bgm.currentTime = 0;
-  syncUI();
 });
 
 bgm.addEventListener('loadedmetadata', syncUI);
